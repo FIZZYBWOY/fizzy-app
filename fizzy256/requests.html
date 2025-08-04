@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="fizzy tech.png" type="image/png">
+    <title>Requests | Namungi Ali Gayira - Fizzy Tech 256</title>
+    <style>
+        :root {
+            --primary: #0077ff;
+            --secondary: #4a90e2;
+            --dark: #0a0a0a;
+            --darker: #121212;
+            --light: #ffffff;
+            --gray: #cccccc;
+            --light-gray: #aaaaaa;
+            --dark-gray: #666666;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+            position: relative;
+        }
+        
+        .logo {
+            width: 100px;
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+            border-radius: 50%;
+            padding: 0.3rem 0.7rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        
+        .menu-toggle:active, .menu-toggle:focus {
+            background: var(--primary);
+            color: #fff;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(74, 144, 226, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 119, 255, 0.2);
+        }
+        
+        .profile-info {
+            text-align: center;
+        }
+        
+        .profile-info h1 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .profile-info h2 {
+            font-size: 1.2rem;
+            margin: 0 0 1rem 0;
+            color: var(--gray);
+            font-weight: 400;
+        }
+        
+        .profile-info p {
+            color: var(--light-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Request Section */
+        .request-section {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 149, 237, 0.2);
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .request-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(50, 50, 50, 0.5);
+            border: 1px solid rgba(100, 149, 237, 0.2);
+            border-radius: 6px;
+            color: var(--light);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 119, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 300px;
+            margin: 1rem auto 0;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 119, 255, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .submit-btn:hover::after {
+            transform: translateX(100%);
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            margin-bottom: 3rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .skill-card {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid rgba(100, 149, 237, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 119, 255, 0.2);
+        }
+        
+        .skill-card h3 {
+            margin: 0 0 1rem 0;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .skill-card p {
+            color: var(--light-gray);
+            margin: 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--dark-gray);
+            border-top: 1px solid rgba(100, 149, 237, 0.1);
+            margin-top: 3rem;
+        }
+        
+        /* Background Elements */
+        .blue-glows {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .blue-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+        }
+        
+        .glow-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: -150px;
+            left: -150px;
+        }
+        
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            bottom: -200px;
+            right: -200px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+        }
+        
+        /* Responsive Breakpoints */
+        @media (min-width: 576px) {
+            .container {
+                padding: 2rem;
+            }
+            
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .profile-section {
+                flex-direction: row;
+                text-align: left;
+                align-items: center;
+            }
+            
+            .profile-info {
+                text-align: left;
+            }
+            
+            .request-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-group.full-width {
+                grid-column: span 2;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .skills-grid {
+                grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            }
+            
+            .profile-info h1 {
+                font-size: 2.5rem;
+            }
+            
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+        }
+        
+        /* Mobile Menu Styles */
+        @media (max-width: 767px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100vw;
+                background: rgba(18, 18, 18, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s cubic-bezier(.68,-0.55,.27,1.55), padding 0.3s;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                z-index: 1000;
+            }
+            
+            .nav-links.show {
+                max-height: 500px;
+                padding: 1.2rem 0 1.5rem 0;
+            }
+            
+            .nav-links a {
+                width: 90%;
+                text-align: center;
+                padding: 1.1rem;
+                margin: 0.3rem 0;
+                border-radius: 8px;
+                font-size: 1.1rem;
+                transition: background 0.2s, color 0.2s, transform 0.2s;
+            }
+            
+            .nav-links a:hover {
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                color: var(--light);
+                transform: scale(1.04);
+            }
+            
+            .nav-links a:focus {
+                outline: 2px solid var(--primary);
+            }
+            
+            .nav-links a:hover::after {
+                width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blue-glows">
+        <div class="blue-glow glow-1"></div>
+        <div class="blue-glow glow-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <img src="fizzy tech.png" alt="Fizzy Tech 256 Logo" class="logo">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="apps.html">Apps</a>
+                <a href="guidlines.html">How to install</a>
+                <a href="requests.html">Requests</a>
+            </nav>
+        </header>
+        
+        <section class="profile-section fade-in">
+            <img src="porto.jpg" alt="Namungi Ali Gayira" class="profile-image">
+            <div class="profile-info">
+                <h1>NAMUNGI ALI.G</h1>
+                <h2>Junior Software Engineer</h2>
+                <p>Passionate about creating innovative solutions through code. With expertise in full-stack development and a commitment to continuous learning, I deliver high-quality software that solves real-world problems. My approach combines technical skills with creative problem-solving to build applications that make a difference.</p>
+            </div>
+        </section>
+        
+        <section class="request-section fade-in" id="contact">
+            <h2 class="section-title">Send Me a Request</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--light-gray);">Have a project in mind or need technical assistance? Fill out the form below and I'll get back to you via WhatsApp as soon as possible.</p>
+            
+            <form class="request-form" id="whatsappForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">WhatsApp Number (with country code)</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="e.g., +256700000000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Request Type</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>Select request type</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile App">Mobile App Development</option>
+                        <option value="Software Consultation">Software Consultation</option>
+                        <option value="Bug Fixing">Bug Fixing</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="message">Project Details</label>
+                    <textarea id="message" name="message" required placeholder="Describe your project or request in detail..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">SEND REQUEST VIA WHATSAPP</button>
+            </form>
+        </section>
+        
+        <section class="skills-section fade-in" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend Development</h3>
+                    <p>HTML5, CSS3, JavaScript, React.js, Vue.js, Responsive Design, UI/UX Principles</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Backend Development</h3>
+                    <p>Node.js, Express, Python, Django, RESTful APIs, Database Design, Authentication</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Mobile Development</h3>
+                    <p>React Native, Flutter, Android Development, iOS Development, Cross-platform Apps</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Database & DevOps</h3>
+                    <p>MongoDB, MySQL, PostgreSQL, Firebase, Git, Docker, Basic AWS</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="fade-in">
+            <p>&copy; 2023 Fizzy Tech 256. All rights reserved. | Namungi Ali Gayira - Junior Software Engineer</p>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle with accessibility and smooth animation
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.contains('show');
+            document.querySelectorAll('.nav-links.show').forEach(menu => menu.classList.remove('show'));
+            if (!isOpen) {
+                navLinks.classList.add('show');
+                navLinks.querySelector('a').focus();
+            }
+        });
+        
+        // Close menu when a link is clicked or outside click/ESC
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('show');
+            });
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('show');
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                navLinks.classList.remove('show');
+            }
+        });
+        
+        // Keyboard navigation for nav links
+        navLinks.addEventListener('keydown', function(e) {
+            const links = Array.from(navLinks.querySelectorAll('a'));
+            const active = document.activeElement;
+            let idx = links.indexOf(active);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (idx < links.length - 1) links[idx + 1].focus();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (idx > 0) links[idx - 1].focus();
+            }
+        });
+        
+        // Handle form submission to WhatsApp
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Format WhatsApp message
+            const whatsappMessage = 
+                `*New Project Request*%0A%0A` +
+                `*Name:* ${name}%0A` +
+                `*Email:* ${email}%0A` +
+                `*Phone:* ${phone}%0A` +
+                `*Request Type:* ${subject}%0A%0A` +
+                `*Project Details:*%0A${message}`;
+            
+            // Replace with your actual WhatsApp number (with country code but without +)
+            const whatsappNumber = '256707477876'; 
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+            
+            // Optional: Reset form after submission
+            this.reset();
+            
+            // Optional: Show confirmation message
+            alert('Thank you! Your request has been submitted. You will be redirected to WhatsApp to continue the conversation.');
+        });
+        
+        // Add fade-in animation to elements as they come into view
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.7s cubic-bezier(.68,-0.55,.27,1.55), transform 0.7s cubic-bezier(.68,-0.55,.27,1.55)';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

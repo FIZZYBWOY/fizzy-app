@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Install APK + OBB Files | FIZZY TECH 256</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="59f4588a27e64f32b9255ba3689f03e3-free.png" type="image/x-icon">
+    <style>
+        :root {
+            --primary-dark: #0f0f0f;
+            --secondary-dark: #1a1a1a;
+            --accent-blue: #2563eb;
+            --accent-red: #dc2626;
+            --accent-green: #10b981;
+            --accent-purple: #7c3aed;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --card-bg: #1e293b;
+            --modal-bg: rgba(15, 15, 15, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo i {
+            font-size: 2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            outline: none;
+            border-radius: 50%;
+            padding: 0.3rem;
+            background: rgba(37,99,235,0.07);
+            transition: background 0.2s;
+        }
+        .menu-toggle:active, .menu-toggle:focus {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            padding: 0.7rem 1.2rem;
+            z-index: 999;
+            min-width: 160px;
+            flex-direction: column;
+            gap: 0.7rem;
+            border-top: 2px solid var(--accent-blue);
+            transition: box-shadow 0.3s, background 0.3s;
+            animation: dropdownShow 0.3s;
+        }
+        .dropdown-menu.show {
+            display: flex;
+        }
+        .dropdown-menu a {
+            color: var(--accent-blue);
+            background: rgba(37,99,235,0.07);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            display: block;
+            text-align: center;
+        }
+        .dropdown-menu a:hover, .dropdown-menu a:focus {
+            background: var(--accent-blue);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+            outline: none;
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                gap: 0.3rem;
+                padding: 0 2px;
+                align-items: center;
+                min-height: 36px;
+            }
+            .logo {
+                font-size: 1.1rem;
+                gap: 0.2rem;
+            }
+            .logo i {
+                font-size: 1.1rem;
+            }
+            .nav-links {
+                flex-direction: row;
+                gap: 0.3rem;
+                align-items: center;
+                position: relative;
+            }
+            .nav-links a {
+                display: none !important;
+            }
+            .menu-toggle {
+                display: block !important;
+            }
+            .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 110%;
+                left: 50%;
+                transform: translateX(-50%);
+                min-width: 140px;
+                padding: 0.5rem 0.7rem;
+                border-radius: 0 0 12px 12px;
+            }
+            .dropdown-menu.show {
+                display: flex;
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 0.4rem 0.3rem;
+            }
+            .header-content {
+                flex-direction: row;
+                gap: 0.1rem;
+                padding: 0 1px;
+                min-height: 28px;
+            }
+            .logo {
+                font-size: 0.8rem;
+                gap: 0.05rem;
+            }
+            .logo i {
+                font-size: 0.8rem;
+            }
+            .nav-links {
+                gap: 0.1rem;
+            }
+            .menu-toggle {
+                font-size: 1.1rem;
+                padding: 0.1rem;
+            }
+            .dropdown-menu {
+                min-width: 100px;
+                padding: 0.2rem 0.3rem;
+                border-radius: 0 0 8px 8px;
+            }
+            .dropdown-menu.show {
+                display: flex;
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Guide Section */
+        .guide-section {
+            margin-bottom: 4rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+
+        .step {
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.2rem;
+            height: 2.2rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+        }
+
+        .step-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .step-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .step-content p {
+            margin-bottom: 1rem;
+        }
+
+        .step-image {
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .step-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .note-box {
+            background: rgba(220,38,38,0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .note-box p {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .note-box i {
+            color: var(--accent-red);
+            margin-right: 0.5rem;
+        }
+
+        .tip-box {
+            background: rgba(16,185,129,0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box p {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .tip-box i {
+            color: var(--accent-green);
+            margin-right: 0.5rem;
+        }
+
+        /* App Card */
+        .app-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 3rem auto;
+            max-width: 600px;
+        }
+
+        .app-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .app-version {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        .app-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge-premium {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .app-content {
+            padding: 1.5rem;
+        }
+
+        .app-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .app-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li i {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--accent-blue), #1e40af);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .download-btn i {
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-bg);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-red);
+        }
+
+        .modal-body {
+            margin-bottom: 2rem;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .modal-download-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), #1e40af);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 4rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-question i {
+            color: var(--accent-blue);
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes dropdownShow {
+            from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 98vw;
+                padding: 0 0.5rem;
+            }
+            .guide-section {
+                padding: 1.2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .guide-section {
+                padding: 1rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+                gap: 0.5rem;
+            }
+            .step {
+                padding-left: 1.2rem;
+                margin-bottom: 1.2rem;
+            }
+            .step-number {
+                width: 1.5rem;
+                height: 1.5rem;
+                font-size: 0.9rem;
+            }
+            .step-title {
+                font-size: 1rem;
+            }
+            .app-card {
+                margin: 2rem auto;
+                max-width: 98vw;
+            }
+            .app-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            .app-icon {
+                width: 48px;
+                height: 48px;
+            }
+            .app-title {
+                font-size: 1.1rem;
+            }
+            .app-content {
+                padding: 1rem;
+            }
+            .feature-list li {
+                font-size: 0.9rem;
+            }
+            .download-btn {
+                padding: 0.7rem;
+                font-size: 0.95rem;
+            }
+            .modal-content {
+                padding: 1rem;
+                max-width: 98vw;
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 0.4rem 0.3rem;
+            }
+            .header-content {
+                flex-direction: row;
+                gap: 0.1rem;
+                padding: 0 1px;
+                min-height: 28px;
+            }
+            .logo {
+                font-size: 0.8rem;
+                gap: 0.05rem;
+            }
+            .logo i {
+                font-size: 0.8rem;
+            }
+            .nav-links {
+                gap: 0.1rem;
+            }
+            .menu-toggle {
+                font-size: 1.1rem;
+                padding: 0.1rem;
+            }
+            .dropdown-menu {
+                min-width: 100px;
+                padding: 0.2rem 0.3rem;
+                border-radius: 0 0 8px 8px;
+            }
+            .dropdown-menu.show {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>FIZZY TECH 256</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html">Apps</a>
+                <a href="games.html">Games</a>
+                <a href="guidlines.html" class="active">Install Guide</a>
+                <a href="requests.html">Requests</a>
+                <button class="menu-toggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            </div>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a href="index.html">Home</a>
+                <a href="apps.html">Apps</a>
+                <a href="games.html">Games</a>
+                <a href="guidlines.html" class="active">Install Guide</a>
+                <a href="requests.html">Requests</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>How to Install APK + OBB Files on Android</h1>
+            <p>Complete step-by-step guide to installing games and apps with OBB data files on your Android device</p>
+        </div>
+
+        <div class="guide-section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> What You'll Need</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 class="step-title">APK File</h3>
+                <div class="step-content">
+                    <p>The APK (Android Package Kit) is the installer file for Android apps. This is the main application file you need to install.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 class="step-title">OBB File</h3>
+                <div class="step-content">
+                    <p>The OBB (Opaque Binary Blob) contains additional data like graphics, media files, and other assets needed by many large games and apps.</p>
+                    <p>OBB files are usually in a compressed format (.zip or .rar) and need to be extracted before use.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 class="step-title">File Manager App</h3>
+                <div class="step-content">
+                    <p>You'll need a file manager app to handle the OBB files. We recommend <strong>ZArchiver</strong> (download available below) as it can handle all compressed formats.</p>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Important:</strong> Some devices may require you to enable "Unknown Sources" in settings to allow installation of APK files from outside the Play Store.</p>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Installation Steps</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Download Both APK and OBB Files</h3>
+                <div class="step-content">
+                    <p>Ensure you have downloaded both the APK file and the corresponding OBB file for your game or app. They are usually provided together in the download section.</p>
+                   
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Install the APK File</h3>
+                <div class="step-content">
+                    <p>Locate the downloaded APK file using your file manager and tap on it to begin installation.</p>
+                    <p>If prompted, allow installation from unknown sources.</p>
+                  
+                    <div class="note-box">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Do not open the app yet</strong> after installation. You need to place the OBB files first.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Extract the OBB File</h3>
+                <div class="step-content">
+                    <p>Using ZArchiver or similar app, locate the downloaded OBB file (usually a .zip or .rar file) and extract it.</p>
+                    <p>You should get a folder with a name like "com.developer.game" containing the OBB data.</p>
+                   
+                    <div class="tip-box">
+                        <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> The OBB filename usually indicates where it should be placed (e.g., "main.1234.com.developer.game.obb").</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3 class="step-title">Place the OBB Folder Correctly</h3>
+                <div class="step-content">
+                    <p>Navigate to your device's internal storage and find the <strong>Android/obb</strong> folder.</p>
+                    <p>Copy or move the extracted OBB folder (e.g., "com.developer.game") into this location.</p>
+                  
+                    <div class="note-box">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Important:</strong> The OBB must be placed in the correct folder matching the app's package name. Wrong placement will cause the app to fail.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3 class="step-title">Launch the App</h3>
+                <div class="step-content">
+                    <p>Now you can open the installed app. It should recognize the OBB data and work properly.</p>
+                    <p>Some apps may download additional data on first launch - this is normal.</p>
+                   
+                    <div class="tip-box">
+                        <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> If the app doesn't recognize the OBB, double-check the folder name and location, then restart your device.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ZArchiver App Card -->
+        <div class="app-card">
+            <div class="app-header">
+                <img src="zarchiver.jpg" alt="ZArchiver Icon" class="app-icon">
+                <div>
+                    <div class="app-title">ZArchiver <span class="app-badge badge-premium">Essential Tool</span></div>
+                    <div class="app-version">v0.9.5</div>
+                </div>
+            </div>
+            <div class="app-content">
+                <p class="app-description">The best file archiver for Android that supports all formats (ZIP, RAR, 7z, etc.) needed for extracting OBB files.</p>
+                
+                <div class="app-features">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Supports all archive formats</li>
+                        <li><i class="fas fa-check-circle"></i> Password-protected archives</li>
+                        <li><i class="fas fa-check-circle"></i> Multi-part archive support</li>
+                        <li><i class="fas fa-check-circle"></i> Simple and intuitive interface</li>
+                        <li><i class="fas fa-check-circle"></i> No ads or unnecessary permissions</li>
+                    </ul>
+                </div>
+                
+                <button class="download-btn" onclick="openModal('zarchiver')">
+                    <i class="fas fa-download"></i> Download ZArchiver
+                </button>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Why do some games need OBB files?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>OBB files contain additional data like high-resolution graphics, sound files, and other assets that are too large to include in the main APK file. The Play Store handles this automatically, but for sideloaded apps, you need to place them manually.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What if I get "App not installed" error?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>This usually means either:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>1. You haven't enabled "Unknown Sources" in settings</li>
+                        <li>2. The APK is corrupted (try downloading again)</li>
+                        <li>3. Your device architecture isn't supported (ARM vs x86)</li>
+                        <li>4. There's a conflicting existing installation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>The app crashes after installing OBB, why?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Common causes include:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>- Incorrect OBB folder placement (wrong path or name)</li>
+                        <li>- Incomplete OBB file download (verify file size matches)</li>
+                        <li>- Device incompatibility (check requirements)</li>
+                        <li>- Need to clear app data after OBB placement</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I put OBB files on SD card?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>It depends on the device and Android version. Some devices support this path: <code>SDCard/Android/obb/</code> but many modern Android versions restrict access to external storage. For best results, use internal storage.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I find the correct OBB folder name?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The OBB filename usually contains the correct folder name (e.g., "main.1234.com.developer.game.obb" goes in "com.developer.game"). If unsure:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>1. Check the download page instructions</li>
+                        <li>2. Look at similar games' OBB folders</li>
+                        <li>3. Try extracting - the folder inside is usually correct</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ZArchiver Download Modal -->
+    <div class="modal" id="zarchiver-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Download ZArchiver</h3>
+                <button class="close-modal" onclick="closeModal('zarchiver-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-text">You are about to download ZArchiver v0.9.5 (5.2 MB), the essential tool for handling OBB files and compressed archives on Android.</p>
+                <p class="modal-text">Features:</p>
+                <ul style="color: var(--text-secondary); margin-bottom: 1.5rem; padding-left: 1.5rem;">
+                    <li>Supports ZIP, RAR, 7z, TAR, GZIP and more</li>
+                    <li>Password protection support</li>
+                    <li>Multi-part archive handling</li>
+                    <li>Simple and clean interface</li>
+                    <li>No ads or unnecessary permissions</li>
+                </ul>
+                <a href="https://www.mediafire.com/file/f22qnchpmh2tg7t/Zarchiver-Pro-1.0.10-RisTechy.com.apk/file" class="modal-download-btn">
+                    <i class="fas fa-download"></i> Download Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 Fizzy Tech 256. All guides and content provided for educational purposes only.</p>
+        <p style="margin-top: 0.5rem;">Use third-party apps at your own risk. We recommend only installing from trusted sources.</p>
+    </footer>
+
+    <script>
+        // Modal Functions
+        function openModal(app) {
+            document.getElementById(app + '-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        // Close modal when clicking outside content
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        // Dropdown menu for mobile
+        const menuToggle = document.querySelector('.menu-toggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        if (menuToggle && dropdownMenu) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('show');
+            });
+            document.addEventListener('click', function(e) {
+                if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step, .app-card, .faq-item').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

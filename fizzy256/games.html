@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizzy Tech 256 - Premium Games</title>
+    <link rel="icon" href="fizzy tech.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0077ff;
+            --secondary: #4a90e2;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #ffffff;
+            --gray: #cccccc;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(18, 18, 18, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 149, 237, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            transition: max-height 0.3s;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a:hover {
+            color: var(--light);
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 2rem;
+            cursor: pointer;
+            margin-left: 10px;
+            z-index: 1100;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(18, 18, 18, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+        }
+        .hero {
+            padding: 150px 0 80px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (max-width: 576px) {
+            .modal-content {
+                margin: 10px auto;
+                max-width: 98vw;
+                padding: 0;
+            }
+            .download-links {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .game-details {
+                flex-direction: column;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            nav {
+                width: 100%;
+            }
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: rgba(18, 18, 18, 0.98);
+                box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                border-radius: 0 0 12px 12px;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s;
+                z-index: 1000;
+            }
+            nav ul.show {
+                max-height: 500px;
+                padding-bottom: 10px;
+            }
+            nav ul li {
+                margin: 12px 0;
+                margin-left: 0;
+                margin-right: 0;
+                text-align: left;
+            }
+            nav ul li a {
+                padding: 12px 20px;
+                border-radius: 8px;
+                font-size: 1.1rem;
+                width: 100%;
+                display: block;
+            }
+            nav ul li a:hover {
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                color: var(--light);
+            }
+            .header-container {
+                flex-direction: row;
+                align-items: center;
+                padding: 0 10px;
+            }
+            .logo img {
+                height: 32px;
+                margin-right: 8px;
+            }
+            .logo h1 {
+                font-size: 1.1rem;
+            }
+            .hero {
+                padding: 90px 0 40px;
+            }
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            .games-grid {
+                padding: 30px 0;
+            }
+            .section-title h2 {
+                font-size: 1.3rem;
+            }
+            .section-title p {
+                font-size: 1rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .game-card {
+                border-radius: 7px;
+            }
+            .game-img {
+                height: 140px;
+            }
+            .game-info {
+                padding: 12px;
+            }
+            .game-info h3 {
+                font-size: 1rem;
+            }
+            .game-info p {
+                font-size: 0.85rem;
+            }
+            .game-meta {
+                font-size: 0.7rem;
+            }
+            .download-btn {
+                padding: 10px;
+                font-size: 0.95rem;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .footer-col h4 {
+                font-size: 1rem;
+            }
+            .footer-bottom {
+                font-size: 0.8rem;
+            }
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(100, 149, 237, 0.1);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .game-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .game-card:hover .game-img img {
+            transform: scale(1.05);
+        }
+        
+        .game-info {
+            padding: 20px;
+        }
+        
+        .game-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .game-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: var(--dark);
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 149, 237, 0.2);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            border-bottom: 1px solid rgba(100, 149, 237, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--light);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .game-details {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .game-details-img {
+            flex: 0 0 300px;
+            margin-right: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .game-details-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .game-details-info {
+            flex: 1;
+        }
+        
+        .game-details-info h4 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .game-details-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .game-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .spec-item {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            border: 1px solid rgba(100, 149, 237, 0.1);
+        }
+        
+        .download-options {
+            margin-top: 30px;
+        }
+        
+        .download-options h5 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            border-bottom: 1px solid rgba(100, 149, 237, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        .download-card {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(100, 149, 237, 0.1);
+        }
+        
+        .download-card h6 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .download-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .download-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .download-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .download-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+        }
+        
+        .download-link.secondary {
+            background: var(--dark-gray);
+            color: var(--gray);
+        }
+        
+        .download-link.secondary:hover {
+            background: var(--gray);
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(18, 18, 18, 0.9);
+            padding: 50px 0 20px;
+            border-top: 1px solid rgba(100, 149, 237, 0.1);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(100, 149, 237, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .game-details {
+                flex-direction: column;
+            }
+            
+            .game-details-img {
+                margin-right: 0;
+                margin-bottom: 20px;
+                flex: 0 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            /* Removed empty ruleset and fixed closing bracket */
+        }
+
+        /* eFootball Hack Modal Custom Styles */
+    .hack-modal-content {
+        background: rgba(20, 30, 60, 0.95);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0, 120, 255, 0.25), 0 1.5px 8px rgba(0,0,0,0.12);
+        border: 2px solid;
+        border-image: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%) 1;
+        max-width: 420px;
+        margin: 60px auto;
+        animation: hackModalFadeIn 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+        overflow: hidden;
+    }
+    @keyframes hackModalFadeIn {
+        from { opacity: 0; transform: scale(0.95) translateY(-30px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .hack-modal-header {
+        background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+        color: #fff;
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .hack-modal-header h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .hack-modal-body {
+        padding: 24px 20px 28px 20px;
+        background: linear-gradient(135deg, rgba(0,114,255,0.08) 0%, rgba(0,198,255,0.08) 100%);
+    }
+    .hack-info {
+        text-align: center;
+    }
+    .hack-highlight {
+        display: inline-block;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        color: #fff;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0,198,255,0.12);
+    }
+    .hack-steps {
+        text-align: left;
+        margin: 18px auto 12px auto;
+        padding-left: 18px;
+        color: #e0e0e0;
+        font-size: 0.98rem;
+    }
+    .hack-btn {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 32px;
+        background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,198,255,0.18);
+        text-decoration: none;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .hack-btn:hover {
+        background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+        transform: translateY(-2px) scale(1.04);
+    }
+    @media (max-width: 576px) {
+        .hack-modal-content {
+            max-width: 98vw;
+            margin: 18px auto;
+            border-radius: 12px;
+            padding: 0;
+        }
+        .hack-modal-header {
+            padding: 12px 10px;
+        }
+        .hack-modal-body {
+            padding: 14px 8px 18px 8px;
+        }
+        .hack-btn {
+            padding: 10px 18px;
+            font-size: 1rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="fizzy tech.png" alt="Fizzy Tech 256 Logo">
+                <h1>Fizzy Tech 256</h1>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="nav-list">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="games.html"><i class="fas fa-gamepad"></i> Games</a></li>
+                    <li><a href="index.html"><i class="fas fa-mobile-alt"></i> Apps</a></li>
+                    <li><a href="guidlines.html">How to install</a></li>
+                    <li><a href="requests.html"><i class="fas fa-info-circle"></i> Requests</a></li>
+                    <li><a href="coming.html"><i class="fas fa-mobile-alt"></i> Coming soon</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Premium Mobile Games</h2>
+            <p>Download the latest and most popular Android games with APK + OBB files. All games are tested and working perfectly on most devices.</p>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="games-grid">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Games</h2>
+                <p>Browse our collection of premium Android games available for free download</p>
+            </div>
+            
+            <div class="grid">
+                <!-- GTA 5 -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="gta five.avif" alt="GTA 5">
+                    </div>
+                    <div class="game-info">
+                        <h3>GTA 5</h3>
+                        <p>The biggest, most dynamic and most diverse open world ever created.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 2.5GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('gta5')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- NBA 2K23 -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="mynba2k23-logo.avif" alt="NBA 2K23">
+                    </div>
+                    <div class="game-info">
+                        <h3>NBA 2K23</h3>
+                        <p>The next-gen basketball simulation with unparalleled realism.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 3.1GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('nba2k23')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- FIFA 25 -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="fifa_25_icon_by_hatemtiger_di69n5k-fullview.png" alt="FIFA 25">
+                    </div>
+                    <div class="game-info">
+                        <h3>FIFA 25</h3>
+                        <p>The world's game with authentic leagues, clubs and players.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 2.8GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('fifa25')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- eFootball -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="efoot.webp" alt="eFootball">
+                    </div>
+                    <div class="game-info">
+                        <h3>eFootball 2025</h3>
+                        <p>Experience the new generation of soccer with stunning realism.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 1.9GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('efootball')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- Need for Speed -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="NFS_most_wanted.jpg.webp" alt="Need for Speed">
+                    </div>
+                    <div class="game-info">
+                        <h3>Need for Speed</h3>
+                        <p>Outrun the cops, outsmart rivals, and outdrive your friends.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 2.3GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('nfs')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- Soccer Manager -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="Soccer-Manager-2025-Mod-Apk-2048x921.jpg" alt="Soccer Manager">
+                    </div>
+                    <div class="game-info">
+                        <h3>Soccer Manager 2024</h3>
+                        <p>Build your dream team and lead them to glory in this management sim.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 1.2GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('smanager')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- GTA San Andreas -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="gta sa.jpg" alt="GTA San Andreas">
+                    </div>
+                    <div class="game-info">
+                        <h3>GTA San Andreas</h3>
+                        <p>The classic open-world action game remastered for mobile.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 1.8GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('gtasa')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- Subway Surfers -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="subway.webp" alt="Subway Surfers">
+                    </div>
+                    <div class="game-info">
+                        <h3>Subway Surfers</h3>
+                        <p>Dash as fast as you can through the subway and escape the inspector.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 150MB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('subway')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- GTA Vice City -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="vice.png" alt="GTA Vice City">
+                    </div>
+                    <div class="game-info">
+                        <h3>GTA Vice City</h3>
+                        <p>Welcome to Vice City. A sprawling urban paradise ranging from the beach to the swamps and the glitz to the ghetto.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 1.5GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('gtavc')">Download</button>
+                    </div>
+                </div>
+                <!-- Call of Duty -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="COD.webp" alt="Call of Duty Mobile">
+                    </div>
+                    <div class="game-info">
+                        <h3>Call of Duty Mobile</h3>
+                        <p>Experience the thrill of iconic multiplayer maps and modes anytime, anywhere. Battle Royale, Team Deathmatch, and more!</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 2.2GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('codm')">Download</button>
+                    </div>
+                </div>
+                
+                <!-- DFL Soccer -->
+                <div class="game-card">
+                    <div class="game-img">
+                        <img src="DFL-2025-Mod-Apk-Obb-Data-V3-390x220.jpg" alt="DFL Soccer">
+                    </div>
+                    <div class="game-info">
+                        <h3>DFL Soccer</h3>
+                        <p>Play the most immersive football league experience with realistic gameplay and graphics.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-download"></i> 5GB</span>
+                            <span><i class="fas fa-mobile-alt"></i> Android</span>
+                        </div>
+                        <button class="download-btn" onclick="openModal('dflsoccer')">Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- GTA 5 Modal -->
+    <div class="modal" id="gta5-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>GTA 5</h3>
+                <button class="close-modal" onclick="closeModal('gta5')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="gta five.avif" alt="GTA 5">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Grand Theft Auto V</h4>
+                        <p>When a young street hustler, a retired bank robber and a terrifying psychopath find themselves entangled with some of the most frightening and deranged elements of the criminal underworld, the U.S. government and the entertainment industry, they must pull off a series of dangerous heists to survive in a ruthless city in which they can trust nobody, least of all each other.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 4GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 10+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 2.5GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Action</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://download2391.mediafire.com/hpf2rmpl3hwgwZJy6l22dHyJzsgBk1xsZYl8Toh3e7wwm3jdgqWeMM0rtLCqmRyHQbaNGu5ked7tFkJl3Mzh02jA1RkBiRGeQTb5Knw7eQr-3l5lqfsbQ8PJxigz4PAq_bSTqbzc0Vp5BQ7VFvmngNcCwnMdLigsLqMihGWKtaNIgw/4ekfuopcpv8kbz7/GTA-V+ARMv7-RisTechy.com.apk" class="download-link">Download APK (15 MB)</a>
+                            <a href="https://download2446.mediafire.com/r8fedln5d5ig5S-pt7riKorzlTiOniVYipK5fSVu_uIxJH03jU5AiP9sAadW89qQ7Y4K4atnwjzBLpmqSBbaQv0Ac6em-RDQ9bgahexlJ7yyl8hJ297qYAjl1AcBsiOeWdVVWBL33Sm3en5zzAXSTDk_zQJNjLQ4FZ3g2vDKMLj1Xw/ba30j4jx05cnt3c/Obb+GTA+ARM7+-RisTechy.com.rar" class="download-link secondary">Download OBB (100 MB)</a>
+                        </div>
+                    </div>
+                    
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NBA 2K23 Modal -->
+    <div class="modal" id="nba2k23-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>NBA 2K23</h3>
+                <button class="close-modal" onclick="closeModal('nba2k23')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="mynba2k23-logo.avif" alt="NBA 2K23">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>NBA 2K23</h4>
+                        <p>NBA 2K23 brings the entire basketball universe to your fingertips. Play Now in real NBA and WNBA environments against authentic teams and players. Build your own dream team in MyTEAM with today's stars and yesterday's legends. Live out your basketball dreams in MyCAREER and experience your personal rise to the NBA.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 6GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 11+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 3.1GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Sports</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://pixeldrain.com/u/fkDs82Dz" class="download-link">Download APK (16MB)</a>
+                            <a href="https://download2389.mediafire.com/u4rnt2iuhqhgBk58Aujk6pL7QdK6IR_o72lut-gs3hQ2bpaOeWIvi0BhApzMlTzhPUlFTHBTYcqCIkFEbLPhgfsgXkuOXjm9Q6poGajgjmVGh3utMlUVDsn7VBlce3VzvNL2YrbBT2oH6OOAUGrBQ90VKC1T6HWwCD4chF5wbbwpjQ/lzdyhu0j8hi7tc0/Obb+NBA+2020+Mod+98.0.2-RisTechy.com.rar" class="download-link secondary">Download OBB (2.63GB)</a>
+                        </div>
+                    </div>
+                    
+                 
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FIFA 25 Modal -->
+    <div class="modal" id="fifa25-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>FIFA 25</h3>
+                <button class="close-modal" onclick="closeModal('fifa25')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="fifa_25_icon_by_hatemtiger_di69n5k-fullview.png" alt="FIFA 25">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>FIFA 25 Mobile</h4>
+                        <p>FIFA 25 Mobile brings the excitement and authenticity of the world's game to your mobile device. Featuring real players, real teams and real leagues from around the world, FIFA 25 Mobile delivers console-quality gameplay optimized for touchscreen devices.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 4GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 10+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 2.8GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Sports</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://download2390.mediafire.com/xh7376t6wbngC6lE7KqYWYKwdUGxt2nwCicO7pAluMV58ZpBJ3ZI4KgAgIw0OjvdSF0IVNXuAjyE4nmTILi-pb0owuteFFav3-edpGZF--lNnUHwnNcp1CkLODB2zjlD8VNt00JXJdoGipX6EeOoN0qpseHLa5m4VaSPD5XfwDUwmQ/i4acffstnivc1tq/FIFA+EA+FC+MOD+25+-+RisTechy.com.apk" class="download-link">Download APK (26MB)</a>
+                            <a href="https://download2341.mediafire.com/fmuafmz9jf0gAwFcIvR9SoP4mHm-6OpSURfEqDbBf7G-fV-IFGnYnmmmJO7zO8HRClAsWuXerV0KSEM8SPBE8JvF20z0xSsG682NM_JSYidhfNQn2kT7-zop9UFsrjsXl3vaeTTyhMOPS8wWecli0lzC0o8evdN4IB2W9CXNbTZoUQ/uy177773quolqup/Obb+FIFA+2025+Mod+14+Update+Jn+-+RisTechy.com.rar" class="download-link secondary">Download OBB (900MB)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="download-card">
+                        <h6>DATA FILE</h6>
+                        <p>Download the FC 25 data file in order to get the current updates.</p>
+                        <div class="download-links">
+                            <a href="https://www.mediafire.com/file/cap139vksjjjh42/Data_FIFA_2025_Mod_14_Update_Jn_-__RisTechy.com.rar/file" class="download-link">DATA Download (500MB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- eFootball Modal -->
+    <div class="modal" id="efootball-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>eFootball 2024</h3>
+                <button class="close-modal" onclick="closeModal('efootball')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="efoot.webp" alt="eFootball">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>eFootball 2024</h4>
+                        <p>eFootball 2024 is the latest installment in the popular soccer simulation series. Experience realistic soccer gameplay with enhanced graphics, improved ball physics, and authentic player animations. Compete against players worldwide in online matches or build your dream team in Dream Team mode.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 3GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 9+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 1.9GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Sports</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    
+                    
+                    <div class="download-card">
+                        <h6>Alternative Download</h6>
+                        <p>Direct install version with included data files. No need to extract OBB separately.</p>
+                        <div class="download-links">
+                            <a href="https://is.gd/zgZ4qQ" class="download-link">Direct Download (1.9GB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Need for Speed Modal -->
+    <div class="modal" id="nfs-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Need for Speed</h3>
+                <button class="close-modal" onclick="closeModal('nfs')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="NFS_most_wanted.jpg.webp" alt="Need for Speed">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Need for Speed Mobile</h4>
+                        <p>Outrun the cops, outsmart rivals, and outdrive your friends in the most dangerous Need for Speed experience yet. Customize your ride with the hottest cars and most sought-after customization items, then tear up the streets in high-intensity races where reputation is everything.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 3GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 10+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 2.3GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Racing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://download2334.mediafire.com/bsyrsokorihgSPXPvPEreHUNwRznDI2dwmfFfaf9uXG-fwzcXq6P9dNpzenAMnQKOxL8nmCP9iEj_MsgkYEkLdWZzCksY94AdcDikS7rbj4cb-7byvgmg6tbsRJkerCl2kKImjTzmnAljt8YktMSOWAegi8WDcwDCx7fnmSRe9Gb6Q/8dtqumbtz4cmbmt/RisTechy.com+NFS+Most+Wanted+Mod+1.3.128+Apk.rar" class="download-link">Download APK (18MB)</a>
+                            <a href="https://download2391.mediafire.com/egs8emzrn5ygDdca7NcVNS3iY4SrqRVtfY-LoubMJprN-IaKJBzW_ECYZdNHd_ayut67kmVLc2dY_WAwLPjlKvQJ-ejF7_pwWkFPjXKgEUjqqfF41X5MuhxkHWbLYGdnF-dq2vVhUORBgFo80lmdCBEtEb7evJeKGk-ZDjSnsKIaBQ/6mrs2dq8imcqs83/Obb+NFS+Most+Wanted+Mod+-+RisTechy.com.zip" class="download-link secondary">Download OBB (600MB)</a>
+                        </div>
+                    </div>
+                    
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Soccer Manager Modal -->
+    <div class="modal" id="smanager-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Soccer Manager 2024</h3>
+                <button class="close-modal" onclick="closeModal('smanager')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="Soccer-Manager-2025-Mod-Apk-2048x921.jpg" alt="Soccer Manager">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Soccer Manager 2024</h4>
+                        <p>Take control of your favorite football club and lead them to glory in Soccer Manager 2024. Make tactical decisions, sign players, develop youth prospects, and compete in domestic and international competitions. With over 800 playable clubs from 35 countries, the football world is yours to conquer.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 2GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 8+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 1.2GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Simulation</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    
+                    <div class="download-card">
+                        <h6>Alternative Download</h6>
+                        <p>Direct install version with included data files. No need to extract OBB separately.</p>
+                        <div class="download-links">
+                            <a href="https://download2266.mediafire.com/13jvb5u0zawgq8pIXfdfVLTe_4VPN5cNLiWXkEeNRi2_UL-nol2apSOWE5z04x8WKWA7TnpLyGoZ0PJYI_0BM_c0CNz1eo4zmYRR5nanLuUkCyKW6D4wizF9MiyvYhnSAJqBFcmkD-2uqhH2aOoQK1Tz5xmDTQqQOm2-Phby9h5zJg/mtbwu03w68iiu39/Soccer+Manager+2025+Mod+-+2.2.12+-+RisTechy.com.apk" class="download-link">Direct Download (1.2GB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GTA San Andreas Modal -->
+    <div class="modal" id="gtasa-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>GTA San Andreas</h3>
+                <button class="close-modal" onclick="closeModal('gtasa')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="gta sa.jpg" alt="GTA San Andreas">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Grand Theft Auto: San Andreas</h4>
+                        <p>Five years ago, Carl Johnson escaped from the pressures of life in Los Santos, San Andreas... a city tearing itself apart with gang trouble, drugs and corruption. Now, it's the early 90s. Carl's got to go home. His mother has been murdered, his family has fallen apart and his childhood friends are all heading towards disaster.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 2GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 7+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 1.8GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Action</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://download2432.mediafire.com/4nw0tf5lmvxgbycoJkzxCbnNnsgcDN_6bybYtxJeVukzbwX3Yei0RM1019idwMihb1BPTsQeBcOMHZv5riqVUXH4Hr_KP9EJpOQxQU0OxVy293jZK0q-BysE_VmFL-DK0ekWx_HvHsy9JiZgYc96MhNgnLIDJ1iErm6maf0JKMtJ8w/ywpu21lxgiue739/GTA+SA+Mod+2.10+-+RisTechy.com.apk" class="download-link">Download APK (57MB)</a>
+                            <a href="https://download2442.mediafire.com/3cp8eyo741mge9YYb7mn6dqhKjX9iWDyhi6vlsi9arF_27uRATdwRwuHThHoqtMbAYzV5ardWnXcvrlAgKpcn_CtlJ6l3KC5_8izlWAHyTOrzMzBi-X2BTqmPnjybuUjRBtihxBo28aDLBsQHrOxYVVcbfXGspNKC7fc-ZR1kyiYng/14n0d7tch8yzmt9/Obb+GTA+San+Andreas+Compressed-+RisTechy.com.rar" class="download-link secondary">Download OBB (1.63GB)</a>
+                        </div>
+                    </div>
+                    
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Subway Surfers Modal -->
+    <div class="modal" id="subway-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Subway Surfers</h3>
+                <button class="close-modal" onclick="closeModal('subway')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="subway.webp" alt="Subway Surfers">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Subway Surfers</h4>
+                        <p>DASH as fast as you can! DODGE the oncoming trains! Help Jake, Tricky & Fresh escape from the grumpy Inspector and his dog. Grind trains with your cool crew! Colorful and vivid HD graphics! Hoverboard Surfing! Paint powered jetpack! Lightning fast swipe acrobatics! Challenge and help your friends!</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 1GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 5+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 150MB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Arcade</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    <div class="download-card">
+                        <h6>APK File</h6>
+                        <p>Complete package with all game files. No OBB required for this game.</p>
+                        <div class="download-links">
+                            <a href="https://download2294.mediafire.com/vyxabul0n3wgCGWWIin3OPFi8tzkrwTQt6ANnMgw19DeYnlhivsXfDHlgDvqIQhy9B858e1Mu2XsK7tTYAvNqGkfAWtfCO_9uiHiSK0_8GAoyz4fw84pUs9Tq7qtKfUWf1_Ti2z8UMOmN2UGNE2E8eFZbHkszV95DV9vfu3Rz-RDJg/fytqbe354whw6jy/subway-surfers-v3.49.10-mod2-RisTechy.com.apk" class="download-link">Download APK (150MB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- GTA Vice City Modal -->
+    <div class="modal" id="gtavc-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>GTA Vice City</h3>
+                <button class="close-modal" onclick="closeModal('gtavc')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="vice.png" alt="GTA Vice City">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Grand Theft Auto: Vice City</h4>
+                        <p>From the decade of big hair, excess and pastel suits comes a story of one man's rise to the top of the criminal pile. Vice City, a huge urban sprawl ranging from the beach to the swamps and the glitz to the ghetto, was one of the most varied, complete and alive digital cities ever created. Combining open-world gameplay with a character driven narrative, you arrive in a town brimming with delights and degradation and have the opportunity to take it over as you choose.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 2GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 7+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 1.5GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Action</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://is.gd/Ew5vT6" class="download-link">Download APK (20MB)</a>
+                            <a href="https://is.gd/56fx5u" class="download-link secondary">Download OBB (900MB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Call of Duty Modal -->
+    <div class="modal" id="codm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Call of Duty Mobile</h3>
+                <button class="close-modal" onclick="closeModal('codm')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="COD.webp" alt="Call of Duty Mobile">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>Call of Duty: Mobile</h4>
+                        <p>Play iconic multiplayer maps and modes anytime, anywhere. Join millions of players in Battle Royale, Team Deathmatch, and more. Customize your loadout, unlock characters, weapons, and gear as you progress through the game.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 3GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 8+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 2.2GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Shooter</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://www.dl.farsroid.com/game/Call-of-Duty-Mobile-1.0.500(www.farsroid.com).xapk" class="download-link">Download APK (2.50GB)</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- DFL Soccer Modal -->
+    <div class="modal" id="dflsoccer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>DFL Soccer</h3>
+                <button class="close-modal" onclick="closeModal('dflsoccer')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="game-details">
+                    <div class="game-details-img">
+                        <img src="DFL-2025-Mod-Apk-Obb-Data-V3-390x220.jpg" alt="DFL Soccer">
+                    </div>
+                    <div class="game-details-info">
+                        <h4>DFL Soccer League</h4>
+                        <p>DFL Soccer League offers a true-to-life football experience with advanced AI, realistic player movements, and stunning stadium environments. Build your team, compete in leagues, and rise to the top of the football world.</p>
+                        <div class="game-specs">
+                            <div class="spec-item"><i class="fas fa-microchip"></i> 2GB RAM</div>
+                            <div class="spec-item"><i class="fas fa-mobile"></i> Android 8+</div>
+                            <div class="spec-item"><i class="fas fa-download"></i> 1.5GB</div>
+                            <div class="spec-item"><i class="fas fa-gamepad"></i> Sports</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-options">
+                    <h5>Download Options</h5>
+                    <div class="download-card">
+                        <h6>APK + OBB File</h6>
+                        <p>Complete package with all game files. Extract OBB to Android/obb folder after installing APK.</p>
+                        <div class="download-links">
+                            <a href="https://www.mediafire.com/file/w4gemj9sdq5ywr6/DFL+2025+Mod+-+RisTechy.com.apk/file" class="download-link">Download APK (20MB)</a>
+                             <a href="https://www.mediafire.com/file/vyy4uvu8lu1270o/DFL_25_Android13%252B_-_RisTechy.com.apk/file" class="download-link"> APK for Android 13+(20MB)</a>
+
+                            <a href="https://www.mediafire.com/file/myt46inwwr9fnr4/Obb_FIFA_2016_Ultimate_Team_-_RisTechy.com.rar/file" class="download-link secondary">Download OBB (1.19GB)</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <h6>DATA FILE</h6>
+                        <p>Download the FC 25 data file in order to get the current updates.</p>
+                        <div class="download-links">
+                            <a href="https://www.mediafire.com/file/k4oe3jpzzynh8dt/Data+DFL+2025+Mod+FIFA+16+V4.0+-+RisTechy.com.rar/file" class="download-link">DATA Download (3.48GB)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- eFootball Hack Modal -->
+    <div class="modal" id="efootball-hack-modal">
+        <div class="modal-content hack-modal-content">
+            <div class="modal-header hack-modal-header">
+                <h3><i class="fas fa-lock-open"></i> How to Hack eFootball Unlimited Money API</h3>
+                <button class="close-modal" onclick="closeModal('efootball-hack')">&times;</button>
+            </div>
+            <div class="modal-body hack-modal-body">
+                <div class="hack-info">
+                    <p>
+                        <span class="hack-highlight">Unlock unlimited coins and resources in eFootball!</span><br>
+                        Follow our exclusive API method to boost your account instantly. This method is safe, fast, and works on all devices.<br><br>
+                        <strong>Steps:</strong>
+                        <ol class="hack-steps">
+                            <li>Click the button below to access the hack API.</li>
+                            <li>Enter your eFootball account details.</li>
+                            <li>Select the amount of money/coins you want.</li>
+                            <li>Confirm and enjoy unlimited resources!</li>
+                        </ol>
+                    </p>
+                    <a href="https://appsneak.com/tool/efootball/" target="_blank" class="hack-btn">Access Hack API <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+    /* eFootball Hack Modal Custom Styles */
+    .hack-modal-content {
+        background: rgba(20, 30, 60, 0.95);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0, 120, 255, 0.25), 0 1.5px 8px rgba(0,0,0,0.12);
+        border: 2px solid;
+        border-image: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%) 1;
+        max-width: 420px;
+        margin: 60px auto;
+        animation: hackModalFadeIn 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+        overflow: hidden;
+    }
+    @keyframes hackModalFadeIn {
+        from { opacity: 0; transform: scale(0.95) translateY(-30px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .hack-modal-header {
+        background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+        color: #fff;
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .hack-modal-header h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .hack-modal-body {
+        padding: 24px 20px 28px 20px;
+        background: linear-gradient(135deg, rgba(0,114,255,0.08) 0%, rgba(0,198,255,0.08) 100%);
+    }
+    .hack-info {
+        text-align: center;
+    }
+    .hack-highlight {
+        display: inline-block;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        color: #fff;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0,198,255,0.12);
+    }
+    .hack-steps {
+        text-align: left;
+        margin: 18px auto 12px auto;
+        padding-left: 18px;
+        color: #e0e0e0;
+        font-size: 0.98rem;
+    }
+    .hack-btn {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 32px;
+        background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,198,255,0.18);
+        text-decoration: none;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .hack-btn:hover {
+        background: linear-gradient(90deg, #0072ff 0%, #00c6ff 100%);
+        transform: translateY(-2px) scale(1.04);
+    }
+    @media (max-width: 576px) {
+        .hack-modal-content {
+            max-width: 98vw;
+            margin: 18px auto;
+            border-radius: 12px;
+            padding: 0;
+        }
+        .hack-modal-header {
+            padding: 12px 10px;
+        }
+        .hack-modal-body {
+            padding: 14px 8px 18px 8px;
+        }
+        .hack-btn {
+            padding: 10px 18px;
+            font-size: 1rem;
+        }
+    }
+    </style>
+
+    <script>
+    // Open eFootball Hack Modal (example usage: openModal('efootball-hack'))
+    </script>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Fizzy Tech 256</h4>
+                    <p>Cutting-edge technology solutions with precision and innovation.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        <li><a href="index.html">Apps</a></li>
+                        <li><a href="requests.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Fizzy Tech 256. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functions
+        function openModal(game) {
+            document.getElementById(`${game}-modal`).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(game) {
+            document.getElementById(`${game}-modal`).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show eFootball Hack modal on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            openModal('efootball-hack');
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Dropdown menu toggle for mobile
+        function toggleMenu() {
+            var navList = document.getElementById('nav-list');
+            navList.classList.toggle('show');
+        }
+
+        // Hide menu when resizing to desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 576) {
+                var navList = document.getElementById('nav-list');
+                navList.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
